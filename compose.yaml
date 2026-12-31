@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      TABIQUE_USER: ${TABIQUE_USER:-admin}
+      TABIQUE_PASSWORD: ${TABIQUE_PASSWORD:?Set TABIQUE_PASSWORD in .env}
+      TABIQUE_DB: /app/data/tabique.sqlite3
+    volumes:
+      - ./data:/app/data
+      - ./backups:/app/backups
+    restart: unless-stopped

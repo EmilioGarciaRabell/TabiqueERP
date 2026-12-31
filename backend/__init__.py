@@ -1,0 +1,1 @@
+"""Tabique ERP application."""
